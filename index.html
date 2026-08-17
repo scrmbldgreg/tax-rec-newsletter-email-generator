@@ -63,7 +63,6 @@
         jobCounter++;
         const container = document.getElementById('jobs-container');
         const jobDiv = document.createElement('div');
-        // Tailwind classes for the job block
         jobDiv.className = 'job-entry bg-white p-5 border border-dashed border-gray-300 rounded-md relative shadow-sm';
         jobDiv.id = `job-${jobCounter}`;
         
@@ -104,13 +103,11 @@
         const copyBtn = document.getElementById('copy-btn');
         copyBtn.innerHTML = `<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg> Copy to Clipboard`;
 
-        // Gather Recruiter Data
         const rName = document.getElementById('rec-name').value.trim() || "[Company Name]"; 
         const rUrl = document.getElementById('rec-url').value.trim();
         const rLogo = document.getElementById('rec-logo').value.trim();
-        const rDesc = document.getElementById('rec-desc').value.replace(/\n/g, '<br/>'); 
+        const rDesc = document.getElementById('rec-desc').value.trim().replace(/\r\n|\r|\n/g, '<br/>');
 
-        // Automatically build the preheader using the Recruiter Company Name
         const preheader = `Your latest fortnightly enewsletter features the latest opportunities at ${rName} - read more >>`;
 
         // 1. Header 
@@ -184,6 +181,11 @@
       <tr>
         <td align="center" valign="top" style="">
           <div style="max-width:600px; Margin:0 auto;">
+            <!--[if (gte mso 9)|(IE)]>
+            <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px; max-width: 600px;">
+              <tr>
+                <td>
+                  <![endif]-->
             <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%;">
                     <tr>
                       <td class="two-column" align="center" valign="top" style="text-align:center; font-size:0; padding:10px 0 0 0;">
@@ -240,6 +242,11 @@
                               <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%;" bgcolor="#FFFFFF">
                                 <tr>
                                   <td class="two-column" align="center" valign="top" style="text-align:center; font-size:0; padding: 0 0 0 0; border-top:2px solid #000000; border-bottom:2px solid #000000;">
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;">
+                                    <tr>
+                                    <td align="left" valign="top" style="width:50%;">
+                                    <![endif]-->
                                     <div class="column navbar-left" style="display:inline-block; vertical-align:top; min-width:300px; width:50%; max-width:100%; min-width:-webkit-calc(50%); min-width:calc(50%); width:-webkit-calc(230400px - 48000%); width:calc(230400px - 48000%);">
                                        <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; font-family: 'Calibri', Helvetica, Arial, sans-serif; font-size:10px; line-height:12px; text-align:left; mso-line-height-rule:exactly;">
                                           <tr>
@@ -254,7 +261,10 @@
                                             </td>
                                           </tr>
                                        </table>
-                                    </div><div class="column navbar-right" style="display:inline-block; vertical-align:top; min-width:300px; width:50%; max-width:100%; min-width:-webkit-calc(50%); min-width:calc(50%); width:-webkit-calc(230400px - 48000%); width:calc(230400px - 48000%);">
+                                    </div><!--[if (gte mso 9)|(IE)]>
+                                    </td>
+                                    <td align="left" valign="top" style="width:50%;">
+                                    <![endif]--><div class="column navbar-right" style="display:inline-block; vertical-align:top; min-width:300px; width:50%; max-width:100%; min-width:-webkit-calc(50%); min-width:calc(50%); width:-webkit-calc(230400px - 48000%); width:calc(230400px - 48000%);">
                                       <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; font-family: 'Calibri', Helvetica, Arial, sans-serif; font-size:10px; line-height:12px; text-align:left; mso-line-height-rule:exactly;">
                                          <tr>
                                            <td align="center" valign="top" width="50%" style="padding:10px 0 10px 0;">
@@ -266,6 +276,11 @@
                                          </tr>
                                       </table>
                                     </div>
+                                    <!--[if (gte mso 9)|(IE)]>
+                                    </td>
+                                    </tr>
+                                    </table>
+                                    <![endif]-->
                                     </td>
                                 </tr>
                               </table>
@@ -304,9 +319,22 @@
                                       </tr>
                                       <tr>
                                         <td class="two-column" align="center" valign="top" style="padding: 0 0px 0 10px;text-align:center; font-size:0;">
+                                            <!--[if (gte mso 9)|(IE)]>
+                                            <table align="center" border="0" cellpadding="0" cellspacing="0">
+                                            <tr>
+                                            <td align="left" valign="middle" style="width:180px;">
+                                            <![endif]-->
                                             <div class="column" style="display:inline-block; vertical-align:top; width:100%; max-width:180px;">
                                             <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; font-size:14px;" bgcolor="#ffffff">
-                                                <tr class="desktop-spacebreak" height="8" style="height: 8px;"><td></td></tr>
+                                                <!--[if (gte mso 9)|(IE)]>
+                                                    <tr height="8" style="height: 8px;">
+                                                        <td></td>
+                                                    </tr>
+                                                <![endif]-->
+                                                <!--[if !mso]><!-- -->
+                                                <tr class="desktop-spacebreak" height="8" style="height: 8px;">
+                                                    <td></td>
+                                                </tr>
                                                 <![endif]-->
                                                 <tr>
                                                     <td class="job-img-td" align="center" valign="top" style="padding:0px 10px 20px 10px;">
@@ -314,7 +342,10 @@
                                                     </td>
                                                 </tr>
                                             </table>
-                                            </div><div class="column" style="display:inline-block; vertical-align:middle; width:100%; max-width:400px;">
+                                            </div><!--[if (gte mso 9)|(IE)]>
+                                            </td>
+                                            <td align="left" valign="middle" style="width:400px;">
+                                            <![endif]--><div class="column" style="display:inline-block; vertical-align:middle; width:100%; max-width:400px;">
                                             <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; font-size:14px;" bgcolor="#ffffff">
                                                 <tr>
                                                 <td align="left" valign="middle" style="padding:5px 20px 0 10px; font-size:14px; line-height:18px; mso-line-height-rule:exactly; font-family: 'Calibri', Helvetica, Arial, sans-serif; color:#58595b;">
@@ -344,7 +375,12 @@
                                                 </tr>
                                             </table>
                                             </div>
+                                            <!--[if (gte mso 9)|(IE)]>
                                             </td>
+                                            </tr>
+                                            </table>
+                                            <![endif]-->
+                                        </td>
                                       </tr>
                                     </table>
                                   </td>
@@ -381,14 +417,27 @@
             const jLoc = job.querySelector('.j-loc').value.trim();
             const jSal = job.querySelector('.j-sal').value.trim();
             const jComp = job.querySelector('.j-comp').value.trim() || "Company"; 
-            const jDesc = job.querySelector('.j-desc').value.replace(/\n/g, '<br/>');
+            const jDesc = job.querySelector('.j-desc').value.trim().replace(/\r\n|\r|\n/g, '<br/>');
 
             finalHTML += `
                                       <tr>
                                         <td class="two-column" align="center" valign="top" style="padding: 0 0px 0 10px;text-align:center; font-size:0;">
+                                          <!--[if (gte mso 9)|(IE)]>
+                                          <table align="center" border="0" cellpadding="0" cellspacing="0">
+                                          <tr>
+                                          <td align="left" valign="middle" style="width:180px;">
+                                          <![endif]-->
                                           <div class="column" style="display:inline-block; vertical-align:top; width:100%; max-width:180px;">
                                             <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; font-size:14px;" bgcolor="#ffffff">
-                                                <tr class="desktop-spacebreak" height="0" style="height: 0px;"><td></td></tr>
+                                                <!--[if (gte mso 9)|(IE)]>
+                                                    <tr height="0" style="height: 0px;">
+                                                        <td></td>
+                                                    </tr>
+                                                <![endif]-->
+                                                <!--[if !mso]><!-- -->
+                                                <tr class="desktop-spacebreak" height="0" style="height: 0px;">
+                                                    <td></td>
+                                                </tr>
                                                 <![endif]-->
                                                 <tr>
                                                     <td class="job-img-td" align="center" valign="top" style="padding:20px 10px 20px 10px;">
@@ -396,7 +445,10 @@
                                                     </td>
                                                   </tr>
                                             </table>
-                                          </div><div class="column" style="display:inline-block; vertical-align:middle; width:100%; max-width:400px;">
+                                          </div><!--[if (gte mso 9)|(IE)]>
+                                          </td>
+                                          <td align="left" valign="middle" style="width:400px;">
+                                          <![endif]--><div class="column" style="display:inline-block; vertical-align:middle; width:100%; max-width:400px;">
                                             <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; font-size:14px;" bgcolor="#ffffff">
                                               <tr>
                                                 <td align="left" valign="middle" style="padding:20px 10px 0 10px; font-size:14px; line-height:18px; mso-line-height-rule:exactly; font-family: 'Calibri', Helvetica, Arial, sans-serif; color:#ED1C24;">
@@ -420,7 +472,7 @@
                                                     <table align="left" border="0" cellspacing="0" cellpadding="0" width="200">
                                                     <tr>
                                                     <td align="center" style="border-radius: 0px;" bgcolor="#e8171f" class="button-td">
-                                                        <a href="${jUrl}" target="_blank" style="font-size: 13px; font-family: 'Lato', Arial, sans-serif, sans-serif; font-weight: bold; color: #ffffff; text-decoration: none; color: #ffffff; text-decoration: none; border-radius: 0px; padding: 10px 30px; border: 1px solid #e8171f; display: inline-block;" alias="job-cta-1" class="button-a">APPLY NOW</a>
+                                                        <a href="${jUrl}" target="_blank" style="font-size: 13px; font-family: 'Lato', Arial, sans-serif, sans-serif; font-weight: bold; color: #ffffff; text-decoration: none; border-radius: 0px; padding: 10px 30px; border: 1px solid #e8171f; display: inline-block;" alias="job-cta-1" class="button-a">APPLY NOW</a>
                                                     </td>
                                                     </tr>
                                                     </table>
@@ -428,10 +480,15 @@
                                                     </tr>
                                                     </table>
                                                     </td>
-                                              </tr>
+                                                </tr>
                                             </table>
                                           </div>
+                                          <!--[if (gte mso 9)|(IE)]>
                                           </td>
+                                          </tr>
+                                          </table>
+                                          <![endif]-->
+                                        </td>
                                       </tr>`;
         });
 
@@ -443,11 +500,15 @@
                               </table>
                             </td>
                           </tr>
-                          
+  
                           <tr>
                             <td class="two-column" align="center" valign="top" style="text-align:center; font-size:0; padding:5px 0 5px 0;">
                               <table align="center" border="0" cellpadding="0" cellspacing="0" style="font-family:Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size:10px; line-height:1px; color:black; text-align:left; mso-line-height-rule:exactly;">
-                                <tr><td align="center" valign="top" >&nbsp;</td></tr>
+                                <tr>
+                                  <td align="center" valign="top" >
+                                    &nbsp;
+                                  </td>
+                                </tr>
                               </table>
                             </td>
                           </tr>
@@ -457,16 +518,46 @@
                              <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;" bgcolor="#5F5F5F">
                               <tr>
                                <td class="two-column" align="center" valign="top" style="text-align:center; font-size:0; padding:10px 0 10px 0;">
+                                <!--[if (gte mso 9)|(IE)]>
+                                <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:100%;">
+                                <tr>
+                                <td align="center" valign="middle" style="width:45%;" class="column mb-center">
+                                <![endif]-->
                                 <div class="column mb-center footer-left" style="display:inline-block; vertical-align:middle; font-size:0; min-width:270px; width:45%; max-width:270px; min-width:-webkit-calc(45%); min-width:calc(45%); width:-webkit-calc(176400px - 42000%); width:calc(176400px - 42000%); text-align:left;">
+                                
                                   <table align="left" border="0" cellpadding="0" cellspacing="0" style="width:100%; line-height:18px; mso-line-height-rule:exactly; font-family:Arial, Helvetica Neue, Helvetica, sans-serif; font-size:12px;" >
+                                    <!--[if (gte mso 9)|(IE)]>
+                                   <tr>
+                                    <td align="left" valign="top" style="padding:10px 0 0 25px; color:#ffffff;">
+                                       TaxationJobs Team <br/>
+                                       LexisNexis <br/>
+                                       Lexis House, <br/>
+                                       30 Farringdon Street,<br/>
+                                       London<br/>
+                                       EC4A 4HH<br/>
+                                       Customer Services 0330 161 1234
+                                    </td>
+                                   </tr>
+                                    <![endif]-->
+                                    <!--[if !mso]><!-- -->
                                     <tr>
                                       <td align="left" valign="top" style="padding:0px 0 0 25px; color:#ffffff;">
-                                       TaxationJobs Team <br/>LexisNexis <br/>Lexis House, <br/>30 Farringdon Street,<br/>London<br/>EC4A 4HH<br/>Customer Services 0330 161 1234
+                                       TaxationJobs Team <br/>
+                                       LexisNexis <br/>
+                                       Lexis House, <br/>
+                                       30 Farringdon Street,<br/>
+                                       London<br/>
+                                       EC4A 4HH<br/>
+                                       Customer Services 0330 161 1234
                                       </td>
                                      </tr>
                                     <![endif]-->
                                   </table>
-                                </div><div class="column mb-center footer-middle" style="display:inline-block; vertical-align:middle; font-size:0; min-width:180px; width:5%; max-width:180px; min-width:-webkit-calc(5%); min-width:calc(5%); width:-webkit-calc(176400px - 42000%); width:calc(176400px - 42000%); text-align:right; color: #5F5F5F;">
+                                
+                                </div><!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                <td align="left" valign="middle" style="width:30%;" class="column mb-center" bgcolor"#5F5F5F">
+                                <![endif]--><div class="column mb-center footer-middle" style="display:inline-block; vertical-align:middle; font-size:0; min-width:180px; width:5%; max-width:180px; min-width:-webkit-calc(5%); min-width:calc(5%); width:-webkit-calc(176400px - 42000%); width:calc(176400px - 42000%); text-align:right; color: #5F5F5F;">
                                   <table align="center" border="0" cellpadding="0" cellspacing="0" bgcolor="#5F5F5F" style="width:100%;color: #5F5F5F">
                                    <tr>
                                     <td align="center" valign="middle" width="100" style="padding:0;color:#5F5F5F;">
@@ -474,7 +565,10 @@
                                     </td>
                                    </tr>
                                   </table>
-                                </div><div class="column mb-center footer-right" style="display:inline-block; vertical-align:middle; font-size:0; min-width:150px; width:50%; max-width:150px; min-width:-webkit-calc(50%); min-width:calc(50%); width:-webkit-calc(176400px - 42000%); width:calc(176400px - 42000%); text-align:right;"> 
+                                </div><!--[if (gte mso 9)|(IE)]>
+                                </td>
+                                <td align="left" valign="middle" style="width:25%;" class="column mb-center">
+                                <![endif]--><div class="column mb-center footer-right" style="display:inline-block; vertical-align:middle; font-size:0; min-width:150px; width:50%; max-width:150px; min-width:-webkit-calc(50%); min-width:calc(50%); width:-webkit-calc(176400px - 42000%); width:calc(176400px - 42000%); text-align:right;"> 
                                   <table align="right" border="0" cellpadding="0" cellspacing="0" style="width:100%; max-width: 65px;">     
                                     <tr>
                                       <td align="center" valign="middle" style="padding:10px 10px 10px 0;" class="footer-right-img-td">
@@ -489,7 +583,12 @@
                                      </tr>
                                   </table>
                                 </div>
+                                <!--[if (gte mso 9)|(IE)]>
                                 </td>
+                                </tr>
+                                </table>
+                                <![endif]-->
+                               </td>
                               </tr>
                              </table>
                             </td>
@@ -500,20 +599,36 @@
                               <table width="100%" cellspacing="0" cellpadding="0" border="0">
                                 <tr>
                                   <td style="padding-top:10px;color:#6d6f71; font-family: Arial; line-height: 18px;font-size:12px;">
-                                  This e-mail was sent to ${'%%emailaddr%%'} <br/><br/>
+                                  This e-mail was sent to %%emailaddr%% <br/><br/>
                                   <span style="text-transform:uppercase;">Please Do Not Reply To This Email.</span><br /><br/>
-                                  <a href="https://stayintouch.lexisnexis.co.uk/" name="preferences" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Manage communication preferences</strong></a>  |
-                                  <a href="https://www.lexisnexis.co.uk/about-us/about-us" name="about" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>About LexisNexis</strong></a> |
-                                  <a href="https://www.lexisnexis.co.uk/terms" name="termsConditions" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Terms &amp; Conditions</strong></a> |
-                                  <a href="mailto:advertisingsales@lexisnexis.co.uk?subject=TaxationJobs%20Enewsletter%20Enquiry" name="contactUs" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Contact Us</strong></a> |
-                                  <a href="https://www.lexisnexis.com/global/privacy/privacy-policy.page" name="privacyPolicy" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Privacy Policy</strong></a>  |
-                                  <a href="${'%%=RedirectTo(CloudPagesURL(9097))=%%'}" name="Opt-out" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Unsubscribe</strong></a>
+                                 
+                                  <a href="https://stayintouch.lexisnexis.co.uk/"
+                                    name="preferences"
+                                    target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Manage communication preferences</strong></a>  |
+  
+                                  <a href="https://www.lexisnexis.co.uk/about-us/about-us"
+                                    name="about"
+                                    target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>About LexisNexis</strong></a> |
+  
+                                  <a href="https://www.lexisnexis.co.uk/terms"
+                                    name="termsConditions"
+                                    target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Terms &amp; Conditions</strong></a> |
+  
+                                  <a href="mailto:advertisingsales@lexisnexis.co.uk?subject=TaxationJobs%20Enewsletter%20Enquiry"
+                                    name="contactUs"
+                                    target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Contact Us</strong></a> |
+  
+                                  <a href="https://www.lexisnexis.com/global/privacy/privacy-policy.page"
+                                    name="privacyPolicy"
+                                    target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Privacy Policy</strong></a>  |
+
+                                  <a href="%%=RedirectTo(CloudPagesURL(9097))=%%" name="Opt-out" target="_blank" style="color:#4d4d4f; text-decoration:underline;"><strong>Unsubscribe</strong></a>
                                   </td>
                                 </tr>
                                 <tr>
                                   <td style="padding: 10px 0 15px 0; color:#6d6f71; font-family:Arial, sans-serif; font-size:12px; line-height: 15px;">
                                     RELX (UK) Limited, trading as LexisNexis&reg;. Registered office 1-3 Strand London WC2N 5JR. Registered in England number 2746621. VAT Registered No. GB 730 8595 20.
-                                    LexisNexis and the Knowledge Burst logo are registered trademarks of RELX Inc. &copy; ${'%%=FormatDate(Now(), "YYYY")=%%'} LexisNexis. The information in this email is current as of ${'%%=FormatDate(Now(), "MMMM YYYY")=%%'} and is subject to change without notice.
+                                    LexisNexis and the Knowledge Burst logo are registered trademarks of RELX Inc. &copy; %%=FormatDate(Now(), "YYYY")=%% LexisNexis. The information in this email is current as of %%=FormatDate(Now(), "MMMM YYYY")=%% and is subject to change without notice.
                                   </td>
                                 </tr>
                               </table>
@@ -523,10 +638,16 @@
                       </td>
                     </tr>
                   </table>
-                        </div>
+                        <!--[if (gte mso 9)|(IE)]>
+                      </td>
+                    </tr>
+                  </table>
+                  <![endif]-->
+                </div>
               </td>
             </tr>
           </table>
+        
           <custom name="opencounter" type="tracking" />
         ${'<'}/body>
       ${'<'}/html>`;
